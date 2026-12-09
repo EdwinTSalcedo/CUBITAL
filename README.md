@@ -124,10 +124,15 @@ Initial results from the implementation of U-Net, SegNet, PSPNet, Pix2Pix, and D
   <img src="images/inference.png" width="100%">
 </p>
 
-<a id="validationdata"></a> 
+<a id="validationdata"></a>
 ### Validation data
 
-To validate the device, we asked three certified nurses to indicate the location where they would perform venipuncture on 384 samples. We saved this information in image format and shared it in the [validation](https://drive.google.com/drive/folders/1itPFfEvblAsP4ZEBzYGGOGrxNw2REc06?usp=sharing) folder, inside the dataset location. We have also included the documents signed by the nurses, confirming their consent to share this information. The annotated images can be used to compare the model's inference to the nurses' chosen venipuncture locations. We used these image subsets to evaluate the proposed base U-Net model's performance, finding an 83% agreement between the regions identified by the nurses and those identified by the [U-Net](https://github.com/EdwinTSalcedo/CUBITAL/blob/master/notebooks/Validation_with_Nurse's_annotations_PyTorch_version.ipynb) vein segmentation algorithm.
+Three certified nurses marked where they would perform venipuncture on the same 384 images. To evaluate the base U-Net, we measured the fraction of each nurse’s marked pixels that fell within a predicted vein. Averaging the per-image scores for each nurse and then across nurses gave **83% agreement**. See the [validation notebook](https://github.com/EdwinTSalcedo/CUBITAL/blob/master/notebooks/Validation_with_Nurse's_annotations_PyTorch_version.ipynb) for the calculation.
+
+The [validation folder](https://drive.google.com/drive/folders/1itPFfEvblAsP4ZEBzYGGOGrxNw2REc06?usp=sharing) includes the nurses’ signed consent forms and two annotation formats:
+
+- **Annotated PNGs.** Each archive contains one nurse’s annotations. Aleyda (`validation_aleyda.zip`) and Paula (`validation_paula.zip`) marked their selected venipuncture sites with red dots. Danithsa (`validation_danithsa.zip`) used blue dots. Filenames `img001.png` through `img384.png` identify the same underlying images across all three archives.
+- **Polygon annotations.** `validation_annotations.json` contains one record per image filename. Each nurse’s list (for example, `annotations.aleyda`) contains one polygon and its `(x, y)` centroid for each selected venipuncture site. Coordinates are in pixels on the original 1920 × 1080 image, with `(0, 0)` at the center of the top-left pixel. `x` increases to the right and `y` increases downward.
 
 <a id="gettingstarted"></a>
 ## 3. Getting started
